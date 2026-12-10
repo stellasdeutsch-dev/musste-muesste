@@ -32,6 +32,8 @@
   --f-t:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
   --ease:cubic-bezier(.2,.8,.2,1); --ease-in:cubic-bezier(.22,1,.36,1);
   --gut:clamp(24px,5.5vw,80px);
+  --fs-xs:clamp(13px,.1vw + 12.6px,14px); --fs-sm:15px; --fs-md:clamp(17px,.1vw + 16.6px,18px); --fs-lead:clamp(19px,.2vw + 18.2px,21px);
+  --fs-h3:clamp(22px,.6vw + 19.6px,28px); --fs-h2:clamp(30px,2.1vw + 21.8px,52px); --fs-big:clamp(36px,2.6vw + 26px,64px); --fs-display:clamp(44px,5vw + 24.5px,96px); --fs-hero:clamp(38px,11.2vw,170px);
   /* reality theme (no dots) */
   --bg:#0E1736; --fg:#FFF8EE; --mute:#AEB7DB; --card:#16255A; --card-2:#1E3070; --line:rgba(255,248,238,.14); --edge:rgba(255,248,238,.22);
   --acc:#FF7A68; --pill:#DCD3FF; --pill-fg:#16255A; --shadow:0 22px 44px -22px rgba(2,6,20,.85);
@@ -43,10 +45,14 @@ html[data-m="dream"]{
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scrollbar-color:var(--lilac-2) var(--bg)}
-body{background:var(--bg);color:var(--fg);font:400 17px/1.6 var(--f-t);-webkit-font-smoothing:antialiased;caret-color:var(--coral)}
+body{background:var(--bg);color:var(--fg);font:400 var(--fs-md)/1.6 var(--f-t);-webkit-font-smoothing:antialiased;caret-color:var(--coral)}
 ::selection{background:var(--coral);color:var(--navy-3)}
 main{overflow-x:clip;position:relative}
 main,footer{hyphens:auto;-webkit-hyphens:auto}
+p,li,.ex span,.tr span,.cr span{text-wrap:pretty}
+main p{max-width:56ch}
+h1,h2,h3,h4{text-wrap:balance}
+.btn,.tag,.chip,.seg button,.marks button,.qo button,.pq .po button,.mean h4,.fc .w,.st .when,.mm-side .top,.meta b,.conj th,.bigtog{hyphens:manual;-webkit-hyphens:manual}
 [lang="de"]{hyphens:manual;-webkit-hyphens:manual}
 img,video,iframe{max-width:100%;display:block}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -61,22 +67,22 @@ section{position:relative;z-index:1;padding-block:64px;scroll-margin-top:64px}
 .nw{white-space:nowrap}
 
 /* type */
-.h{font:500 clamp(29px,2.6vw + 16px,50px)/1.12 var(--f-h);letter-spacing:-.035em;margin:0;text-transform:none;text-wrap:balance;max-width:20ch}
-.h3{font:500 clamp(20px,1vw + 15px,26px)/1.2 var(--f-h);letter-spacing:-.025em;margin:0}
-.hp{display:inline-block;background:var(--pill);color:var(--pill-fg);padding:.02em .28em .08em;border-radius:.32em;rotate:-1.5deg}
-.lede{font:400 clamp(18px,.5vw + 16px,21px)/1.5 var(--f-t);color:var(--mute);max-width:46ch;margin:18px 0 0}
+.h{font:500 var(--fs-h2)/1.12 var(--f-h);letter-spacing:-.03em;margin:0;text-transform:none;text-wrap:balance;max-width:20ch}
+.h3{font:500 var(--fs-h3)/1.2 var(--f-h);letter-spacing:-.02em;margin:0}
+.hp{background:var(--pill);color:var(--pill-fg);padding:.02em .24em .08em;border-radius:.32em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.lede{font:400 var(--fs-lead)/1.4 var(--f-t);color:var(--mute);max-width:46ch;margin:18px 0 0}
 .de{font-family:var(--f-t);font-weight:700;letter-spacing:-.005em}
 .joke{color:var(--mute)}
-.tag{display:inline-flex;align-items:center;gap:6px;font:500 13px/1 var(--f-t);padding:9px 14px;border:1.5px solid var(--edge);border-radius:999px;white-space:nowrap;transition:background-color .15s var(--ease),color .15s var(--ease),border-color .15s var(--ease)}
+.tag{display:inline-flex;align-items:center;gap:6px;font:500 var(--fs-xs)/1 var(--f-t);padding:9px 14px;border:1.5px solid var(--edge);border-radius:999px;white-space:nowrap;transition:background-color .15s var(--ease),color .15s var(--ease),border-color .15s var(--ease)}
 a.tag:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .tag.solid{background:var(--coral);border-color:var(--coral);color:var(--navy-3)}
 a.tag.solid:hover{background:var(--fg);border-color:var(--fg);color:var(--bg)}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;border:1.5px solid var(--coral);background:var(--coral);color:var(--navy-3);font:600 15px/1 var(--f-h);letter-spacing:-.01em;cursor:pointer;transition:translate .15s var(--ease),background-color .15s var(--ease),border-color .15s var(--ease),color .15s var(--ease),box-shadow .15s var(--ease)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;border:1.5px solid var(--coral);background:var(--coral);color:var(--navy-3);font:600 var(--fs-sm)/1 var(--f-h);letter-spacing:-.01em;cursor:pointer;transition:translate .15s var(--ease),background-color .15s var(--ease),border-color .15s var(--ease),color .15s var(--ease),box-shadow .15s var(--ease)}
 .btn .ic{font-size:18px;transition:translate .15s var(--ease)}
 .btn.ghost{background:transparent;border-color:var(--edge);color:var(--fg)}
-.btn.big{min-height:58px;font-size:16px;padding:0 30px}
+.btn.big{min-height:58px;font-size:var(--fs-md);padding:0 30px}
 @media (hover:hover) and (pointer:fine){
   .btn:hover{translate:0 -1px;background:#FF7B6A;box-shadow:0 12px 24px -14px rgba(255,94,74,.9)}
   .btn.ghost:hover{background:var(--fg);color:var(--bg);border-color:var(--fg);box-shadow:none}
@@ -94,7 +100,7 @@ a.tag.solid:hover{background:var(--fg);border-color:var(--fg);color:var(--bg)}
 /* ===== umlaut dots: the signature ===== */
 .mm-ul{position:relative;display:inline-block}
 .mm-w{white-space:nowrap}
-.h,.h3,.mm-h1,.aph,.after,.stop span,.res,.fq{hyphens:manual;-webkit-hyphens:manual}
+.h,.h3,.mm-h1,.aph,.after,.lede,.stop span,.res,.fq{hyphens:manual;-webkit-hyphens:manual}
 .mm-ul::before,.mm-ul::after{content:"";position:absolute;top:var(--dt,-.02em);width:.15em;height:.15em;border-radius:50%;background:var(--coral);opacity:0;translate:0 -1.1em;scale:.2;transition:translate .5s var(--ease-in),scale .5s var(--ease-in),opacity .2s}
 .mm-ul::before{left:var(--dl,16%)}
 .mm-ul::after{right:var(--dr,16%);transition-delay:.07s}
@@ -112,8 +118,8 @@ html[data-m="dream"] .mm-sw.g .b{display:inline}
 .brand{display:flex;align-items:center;gap:8px;transition:opacity .15s}
 .brand:hover{opacity:.75}
 .brand img{width:28px;height:28px}
-.brand b{font:600 17px/1 var(--f-h);letter-spacing:-.04em}
-.tog{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;align-items:center;width:92px;height:40px;padding:3px;border-radius:999px;border:1.5px solid var(--edge);background:var(--card);font:600 17px/1 var(--f-h);transition:border-color .15s var(--ease)}
+.brand b{font:600 var(--fs-md)/1 var(--f-h);letter-spacing:-.04em}
+.tog{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;align-items:center;width:92px;height:40px;padding:3px;border-radius:999px;border:1.5px solid var(--edge);background:var(--card);font:600 var(--fs-md)/1 var(--f-h);transition:border-color .15s var(--ease)}
 .tog:hover{border-color:var(--coral)}
 .tog .kn{position:absolute;top:3px;left:3px;width:calc(50% - 3px);height:calc(100% - 6px);border-radius:999px;background:var(--lilac);transition:translate .24s var(--ease)}
 html[data-m="dream"] .tog .kn{translate:100% 0;background:var(--navy)}
@@ -131,17 +137,17 @@ html[data-m="dream"] .tog .tb{color:var(--cream)}
 .mm-lay{grid-area:1/1;position:relative;isolation:isolate;display:grid;grid-template-rows:auto 1fr auto;gap:18px;min-height:clamp(430px,62vw,600px);padding:20px 20px 22px}
 .mm-lay.real{background:var(--navy);color:var(--cream)}
 .mm-lay.dream{background:var(--lilac);color:var(--navy);clip-path:inset(0 0 0 var(--pos))}
-.mm-lay .mm-tg{display:flex;align-items:center;gap:8px;font:500 13px/1.25 var(--f-t);max-width:46%}
+.mm-lay .mm-tg{display:flex;align-items:center;gap:8px;font:500 var(--fs-xs)/1.25 var(--f-t);max-width:46%}
 .mm-lay .mm-tg .ic{align-self:flex-start}
 .mm-lay.dream .mm-tg,.mm-lay.dream .mm-cap{margin-left:auto}
 .mm-lay .mm-tg .ic{font-size:18px}
 .mm-lay.dream .mm-tg{justify-content:flex-end;text-align:right}
-.mm-words{display:grid;align-content:center;font:600 clamp(38px,11.2vw,170px)/1.05 var(--f-h);letter-spacing:-.05em;position:relative;z-index:1;white-space:nowrap;hyphens:none;-webkit-hyphens:none}
+.mm-words{display:grid;align-content:center;font:600 var(--fs-hero)/1.05 var(--f-h);letter-spacing:-.03em;position:relative;z-index:1;white-space:nowrap;hyphens:none;-webkit-hyphens:none}
 .mm-words .mm-w{display:grid;grid-template-columns:1fr 1fr}
 .mm-words .p{justify-self:end;margin-right:.02em}
 .mm-words .r{justify-self:start}
-.mm-lay .mm-cap{font:400 14px/1.35 var(--f-t);position:relative;z-index:1;max-width:46%}
-.mm-lay .mm-cap b{display:block;font:500 clamp(16px,1vw + 12px,22px)/1.25 var(--f-h);letter-spacing:-.02em;margin-top:2px}
+.mm-lay .mm-cap{font:400 var(--fs-xs)/1.35 var(--f-t);position:relative;z-index:1;max-width:46%}
+.mm-lay .mm-cap b{display:block;font:500 var(--fs-md)/1.25 var(--f-h);letter-spacing:-.01em;margin-top:2px}
 .mm-lay.real .mm-cap{color:#C7CEEC}
 .mm-lay.real .mm-cap b{color:var(--cream)}
 .mm-lay.dream .mm-cap{text-align:right;color:#3E4A80}
@@ -161,17 +167,20 @@ html[data-m="dream"] .tog .tb{color:var(--cream)}
 .mm-hero .mm-lay.dream .mm-ul::after{animation-delay:1.18s}
 @keyframes dotIn{from{translate:0 -1.4em;scale:.2;opacity:0}}
 .mm-intro{display:grid;gap:22px;margin-top:34px}
-.mm-h1{font:500 clamp(34px,3.4vw + 18px,72px)/1.06 var(--f-h);letter-spacing:-.04em;margin:0;max-width:16ch;text-wrap:balance}
+.mm-h1{font:500 var(--fs-display)/1.04 var(--f-h);letter-spacing:-.03em;margin:0;max-width:16ch;text-wrap:balance}
 .mm-intro .lede{margin-top:0}
+.hl-u{color:var(--coral)}
 .meta{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin-top:6px}
 .meta div{border-top:1px solid var(--line);padding:12px 0 14px}
-.meta small{display:flex;align-items:center;gap:6px;font:500 13px/1.2 var(--f-t);color:var(--mute)}
-.meta b{font:500 16px/1.3 var(--f-h);letter-spacing:-.02em;display:block;margin-top:4px}
+.meta small{display:flex;align-items:center;gap:6px;font:500 var(--fs-xs)/1.2 var(--f-t);color:var(--mute)}
+.meta b{font:700 var(--fs-md)/1.3 var(--f-t);display:block;margin-top:4px}
 html.m-enter:not(.m-done) .mm-h1,html.m-enter:not(.m-done) .mm-up{opacity:0}
 @media (min-width:900px){
   .mm-intro{grid-template-columns:7fr 5fr;column-gap:48px;align-items:end}
-  .mm-intro .mm-h1{grid-row:span 2}
-  .meta{grid-template-columns:repeat(4,1fr);grid-column:1/-1}
+  .mm-intro .mm-h1{grid-column:1/-1;max-width:none}
+  .mm-intro .lede{grid-column:1;grid-row:2}
+  .mm-intro .cta-row{grid-column:2;grid-row:2;justify-content:flex-end}
+  .meta{grid-template-columns:repeat(4,1fr);grid-column:1/-1;grid-row:3}
   .mm-lay{padding:30px 34px 32px}
 }
 
@@ -182,15 +191,15 @@ html.m-enter:not(.m-done) .mm-h1,html.m-enter:not(.m-done) .mm-up{opacity:0}
 .st.L{background:var(--navy);color:var(--cream);border:1px solid rgba(255,248,238,.16)}
 .st.R{background:var(--lilac);color:var(--navy)}
 .st.P{background:var(--coral);color:var(--navy-3)}
-.st .when{display:flex;align-items:center;gap:8px;font:500 13px/1 var(--f-t);opacity:.8;margin-bottom:14px}
+.st .when{display:flex;align-items:center;gap:8px;font:500 var(--fs-xs)/1 var(--f-t);opacity:.85;margin-bottom:14px}
 .st .when .ic{font-size:18px}
 .st p{margin:0 0 10px}
 .st p:last-child{margin-bottom:0}
-.st .q{font:600 17px/1.4 var(--f-t);border-radius:14px;padding:12px 14px;margin:12px 0;background:rgba(255,248,238,.08);display:flex;gap:10px;align-items:flex-start}
+.st .q{font:700 var(--fs-md)/1.4 var(--f-t);border-radius:14px;padding:12px 14px;margin:12px 0;background:rgba(255,248,238,.08);display:flex;gap:10px;align-items:flex-start}
 .st.R .q{background:rgba(22,37,90,.07)}
 .st.P .q{background:rgba(14,23,54,.1)}
-.st .q small{display:block;font:400 15px/1.4 var(--f-t);opacity:.8;margin-top:3px}
-.after{margin-top:30px;font:500 clamp(19px,1vw + 15px,26px)/1.35 var(--f-h);letter-spacing:-.025em;max-width:30ch}
+.st .q small{display:block;font:400 var(--fs-sm)/1.4 var(--f-t);opacity:.85;margin-top:3px}
+.after{margin-top:30px;font:500 var(--fs-h3)/1.25 var(--f-h);letter-spacing:-.02em;max-width:30ch}
 @media (min-width:760px){.story-grid{grid-template-columns:1fr 1fr;gap:20px}}
 
 /* ===== ROUTE ===== */
@@ -198,59 +207,58 @@ html.m-enter:not(.m-done) .mm-h1,html.m-enter:not(.m-done) .mm-up{opacity:0}
 .index{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
 .stop{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);padding:12px 14px;border-radius:16px;transition:translate .18s var(--ease),border-color .18s var(--ease),box-shadow .18s var(--ease)}
 .stop:hover{translate:0 -2px;border-color:var(--coral);box-shadow:var(--shadow)}
-.stop b{position:relative;font:500 14px/1 var(--f-h);color:var(--acc);min-width:24px;padding-top:6px}
+.stop b{position:relative;font:500 var(--fs-xs)/1 var(--f-h);color:var(--acc);min-width:24px;padding-top:6px}
 .stop b::before,.stop b::after{content:"";position:absolute;top:0;width:4px;height:4px;border-radius:50%;background:var(--coral)}
 .stop b::before{left:3px}.stop b::after{left:12px}
 .stop .ic{font-size:20px;color:var(--mute)}
-.stop span{font:500 14.5px/1.2 var(--f-t)}
+.stop span{font:500 var(--fs-sm)/1.2 var(--f-t)}
 @media (max-width:759px){.index .stop:last-child{grid-column:1/-1}}
 @media (min-width:760px){.index{grid-template-columns:repeat(3,1fr)}}
-@media (min-width:1100px){.index{grid-template-columns:repeat(5,1fr)}.index .stop:nth-child(n+6){grid-column:auto}}
 
 /* ===== shared split panel ===== */
 .mm-duo{display:grid;gap:14px;margin-top:34px}
 .mm-side{border-radius:22px;padding:22px 20px;position:relative}
 .mm-side.L{background:var(--navy);color:var(--cream);border:1px solid rgba(255,248,238,.16)}
 .mm-side.R{background:var(--lilac);color:var(--navy)}
-.mm-side .top{display:flex;align-items:center;gap:10px;font:500 13px/1.2 var(--f-t);opacity:.85}
+.mm-side .top{display:flex;align-items:center;gap:10px;font:500 var(--fs-xs)/1.2 var(--f-t);opacity:.85}
 .mm-side .top .ic{font-size:20px}
-.mm-side .big{display:block;font:600 clamp(40px,4vw + 22px,72px)/1.05 var(--f-h);letter-spacing:-.045em;margin:18px 0 6px}
-.mm-side .gist{font:500 17px/1.4 var(--f-t);margin:0 0 6px}
-.mm-side .sub{margin:0;opacity:.82;font-size:16px}
+.mm-side .big{display:block;font:600 var(--fs-big)/1.05 var(--f-h);letter-spacing:-.03em;margin:18px 0 6px}
+.mm-side .gist{font:500 var(--fs-md)/1.45 var(--f-t);margin:0 0 6px}
+.mm-side .sub{margin:0;opacity:.82;font-size:var(--fs-sm)}
 .mm-side.L .sub{color:#C7CEEC;opacity:1}
 .mm-side.R .sub{color:#3E4A80;opacity:1}
 @media (min-width:760px){.mm-duo{grid-template-columns:1fr 1fr;gap:0}.mm-duo .mm-side.L{border-radius:22px 0 0 22px;border-right:0}.mm-duo .mm-side.R{border-radius:0 22px 22px 0}}
 
 /* examples */
 .ex{display:flex;gap:12px;align-items:flex-start;border-top:1px solid rgba(127,140,190,.28);padding-top:12px;margin-top:12px}
-.ex .de{display:block;font-size:16.5px;line-height:1.4}
-.ex span{font-size:15.5px;opacity:.88}
+.ex .de{display:block;font-size:var(--fs-md);line-height:1.4}
+.ex span{font-size:var(--fs-sm);opacity:.88}
 .mm-side.L .ex span{color:#C7CEEC;opacity:1}
 .mm-side.R .ex span{color:#3E4A80;opacity:1}
 .ex .joke{opacity:.9}
 
 /* meanings inside R */
 .mean{margin-top:16px;padding-top:16px;border-top:1px solid rgba(22,37,90,.18)}
-.mean h4{display:flex;align-items:center;gap:10px;margin:0 0 4px;font:500 16px/1.3 var(--f-h);letter-spacing:-.02em}
+.mean h4{display:flex;align-items:center;gap:10px;margin:0 0 4px;font:500 var(--fs-h3)/1.2 var(--f-h);letter-spacing:-.02em}
 .mean h4 .ic{font-size:22px;flex:none}
-.mean h4 i{font-style:normal;font:500 12px/1 var(--f-h);width:24px;height:24px;border-radius:50%;background:var(--navy);color:var(--lilac);display:grid;place-items:center;flex:none}
-.mean p{margin:0;font-size:15.5px;color:#3E4A80}
+.mean h4 i{font-style:normal;font:500 var(--fs-xs)/1 var(--f-h);width:26px;height:26px;border-radius:50%;background:var(--navy);color:var(--lilac);display:grid;place-items:center;flex:none}
+.mean p{margin:0;font-size:var(--fs-sm);color:#3E4A80}
 .mean .ex{border-top:0;margin-top:6px;padding-top:4px}
 
 /* core demo */
 .cdemo{margin-top:16px;border-radius:22px;padding:22px 20px;background:var(--navy);color:var(--cream);border:1px solid rgba(255,248,238,.16);transition:background-color .5s var(--ease),color .5s var(--ease)}
 .cdemo.on{background:var(--lilac);color:var(--navy)}
 .seg{display:inline-grid;grid-template-columns:1fr 1fr;border:1.5px solid currentColor;border-radius:999px;padding:3px;gap:2px}
-.seg button{border:0;background:transparent;padding:9px 14px;justify-content:center;border-radius:999px;font:500 14px/1.1 var(--f-t);min-height:42px;display:inline-flex;align-items:center;gap:6px;color:inherit;transition:background-color .15s var(--ease),color .15s var(--ease)}
+.seg button{border:0;background:transparent;padding:9px 14px;justify-content:center;border-radius:999px;font:500 var(--fs-sm)/1.1 var(--f-t);min-height:42px;display:inline-flex;align-items:center;gap:6px;color:inherit;transition:background-color .15s var(--ease),color .15s var(--ease)}
 .seg button:hover{background:rgba(127,140,190,.2)}
 .seg button[aria-pressed="true"]{background:currentColor}
 .seg button[aria-pressed="true"] span{color:var(--navy)}
 .cdemo.on .seg button[aria-pressed="true"] span{color:var(--lilac)}
 .seg button[aria-pressed="true"] .ic{color:var(--navy)}
 .cdemo.on .seg button[aria-pressed="true"] .ic{color:var(--lilac)}
-.cdemo .sent{font:600 clamp(26px,3vw + 14px,52px)/1.2 var(--f-h);letter-spacing:-.035em;margin:26px 0 8px;display:flex;flex-wrap:wrap;gap:0 .28em;align-items:baseline}
-.cdemo .cap{margin:8px 0 0;font-size:16.5px;min-height:3.2em;opacity:.9}
-.formula{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:22px;font:600 clamp(18px,4.4vw,38px)/1 var(--f-h);letter-spacing:-.03em}
+.cdemo .sent{font:600 var(--fs-h2)/1.2 var(--f-h);letter-spacing:-.03em;margin:26px 0 8px;display:flex;flex-wrap:wrap;gap:0 .28em;align-items:baseline}
+.cdemo .cap{margin:8px 0 0;font-size:var(--fs-md);min-height:3.2em;opacity:.9}
+.formula{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:22px;font:600 var(--fs-lead)/1 var(--f-h);letter-spacing:-.02em}
 .formula .fx{background:var(--card);border:1px solid var(--line);padding:.35em .5em;border-radius:16px}
 .formula .op{color:var(--mute);font-size:.8em}
 .formula .dd{display:inline-flex;gap:.18em;padding:.55em .5em}
@@ -262,40 +270,40 @@ html.m-enter:not(.m-done) .mm-h1,html.m-enter:not(.m-done) .mm-up{opacity:0}
 
 /* forms */
 .formsbox{display:grid;gap:22px;margin-top:30px}
-.bigtog{display:inline-flex;align-items:center;gap:12px;align-self:start;justify-self:start;min-height:52px;padding:6px 20px 6px 8px;border-radius:999px;border:1.5px solid var(--edge);background:var(--card);font:500 15px/1 var(--f-h);transition:border-color .15s var(--ease),translate .15s var(--ease)}
+.bigtog{display:inline-flex;align-items:center;gap:12px;align-self:start;justify-self:start;min-height:52px;padding:6px 20px 6px 8px;border-radius:999px;border:1.5px solid var(--edge);background:var(--card);font:500 var(--fs-sm)/1 var(--f-h);transition:border-color .15s var(--ease),translate .15s var(--ease)}
 .bigtog:hover{border-color:var(--coral);translate:0 -1px}
 .bigtog .dd{display:inline-flex;gap:5px;width:40px;height:40px;border-radius:50%;background:var(--lilac);align-items:center;justify-content:center}
 .bigtog .dd i{width:8px;height:8px;border-radius:50%;background:var(--navy);transition:background-color .3s,translate .4s var(--ease-in)}
 html[data-m="dream"] .bigtog .dd{background:var(--navy)}
 html[data-m="dream"] .bigtog .dd i{background:var(--coral);translate:0 -6px}
 .conj{width:100%;border-collapse:collapse;background:var(--card);border-radius:20px;overflow:hidden;border:1px solid var(--line)}
-.conj th{font:500 13px/1.25 var(--f-t);color:var(--mute);text-align:left;padding:14px 14px 10px;border-bottom:1px solid var(--line)}
-.conj th b{display:block;font:600 18px/1.2 var(--f-h);color:var(--fg);letter-spacing:-.02em}
-.conj td{padding:12px 14px;border-bottom:1px solid var(--line);font:500 clamp(17px,1vw + 13px,22px)/1.2 var(--f-h);letter-spacing:-.02em}
-.conj td:first-child{font:500 15px/1.2 var(--f-t);color:var(--mute);letter-spacing:0}
+.conj th{font:500 var(--fs-xs)/1.25 var(--f-t);color:var(--mute);text-align:left;padding:14px 14px 10px;border-bottom:1px solid var(--line)}
+.conj th b{display:block;font:600 var(--fs-md)/1.2 var(--f-h);color:var(--fg);letter-spacing:-.02em}
+.conj td{padding:12px 14px;border-bottom:1px solid var(--line);font:500 var(--fs-lead)/1.2 var(--f-h);letter-spacing:-.02em}
+.conj td:first-child{font:500 var(--fs-sm)/1.2 var(--f-t);color:var(--mute);letter-spacing:0}
 .conj tr:last-child td{border-bottom:0}
 .conj tbody tr{cursor:pointer;transition:background-color .15s var(--ease)}
 .conj tbody tr:hover{background:var(--card-2)}
 .conj .end{color:var(--acc)}
 .listen{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.listen p{margin:0 8px 0 0;color:var(--mute);font-size:16px;flex-basis:100%}
-.chip{display:inline-flex;align-items:center;gap:8px;font:500 16px/1 var(--f-h);padding:12px 16px;border:1.5px solid var(--edge);background:var(--card);border-radius:999px;transition:background-color .15s var(--ease),color .15s var(--ease),translate .15s var(--ease),border-color .15s var(--ease);cursor:pointer;letter-spacing:-.02em}
+.listen p{margin:0 8px 0 0;color:var(--mute);font-size:var(--fs-md);flex-basis:100%}
+.chip{display:inline-flex;align-items:center;gap:8px;font:500 var(--fs-md)/1 var(--f-h);padding:12px 16px;border:1.5px solid var(--edge);background:var(--card);border-radius:999px;transition:background-color .15s var(--ease),color .15s var(--ease),translate .15s var(--ease),border-color .15s var(--ease);cursor:pointer;letter-spacing:-.02em}
 .chip:hover{background:var(--fg);color:var(--bg);border-color:var(--fg);translate:0 -1px}
 .chip .ic{font-size:17px}
 .fam{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
 .fc{border-radius:18px;padding:14px 14px 16px;background:var(--card);border:1px solid var(--line);transition:translate .18s var(--ease),border-color .18s var(--ease)}
 .fc:hover{translate:0 -2px;border-color:var(--coral)}
-.fc .w{display:block;font:600 clamp(24px,1.6vw + 16px,34px)/1.1 var(--f-h);letter-spacing:-.04em}
-.fc small{display:block;font-size:14.5px;color:var(--mute);margin-top:6px}
+.fc .w{display:block;font:600 var(--fs-h3)/1.15 var(--f-h);letter-spacing:-.02em}
+.fc small{display:block;font-size:var(--fs-sm);color:var(--mute);margin-top:6px}
 .fc.trap{border-style:dashed;border-color:var(--acc)}
-.fc.trap small b{color:var(--acc);font-weight:600}
+.fc.trap small b{color:var(--acc);font-weight:700}
 @media (min-width:760px){.fam{grid-template-columns:repeat(4,1fr)}}
 @media (min-width:1000px){.formsbox{grid-template-columns:5fr 7fr;align-items:start;column-gap:40px}.formsbox .bigtog{grid-column:1/-1}}
 
 /* trap block */
 .trap-b{margin-top:16px;border-radius:22px;padding:22px 20px;background:var(--card);border:1.5px dashed var(--acc)}
-.trap-b .h3{display:flex;gap:10px;align-items:center}
-.trap-b .h3 .ic{color:var(--acc);font-size:26px}
+.trap-b .h3{display:flex;gap:10px;align-items:flex-start}
+.trap-b .h3 .ic{color:var(--acc);font-size:1em}
 .trap-b .rows{display:grid;gap:10px;margin-top:16px}
 .tr{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--card-2)}
 .tr > .ic{font-size:24px;margin-top:1px}
@@ -303,44 +311,44 @@ html[data-m="dream"] .bigtog .dd i{background:var(--coral);translate:0 -6px}
 .tr.yes > .ic{color:var(--ok)}
 html:not([data-m="dream"]) .tr.yes > .ic{color:#6FD39F}
 html:not([data-m="dream"]) .tr.no > .ic{color:#FF8A8D}
-.tr .de{display:block;font-size:17px}
+.tr .de{display:block;font-size:var(--fs-md)}
 .tr.no .de{text-decoration:line-through;text-decoration-color:var(--bad);text-decoration-thickness:2px}
-.tr span{font-size:15.5px;color:var(--mute)}
+.tr span{font-size:var(--fs-sm);color:var(--mute)}
 .tr .say{margin-left:auto}
-.trap-b .note{margin:14px 0 0;font-size:16px;max-width:64ch}
+.trap-b .note{margin:14px 0 0;font-size:var(--fs-md)}
 
 /* scale */
 .scale{margin-top:30px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 20px}
-.scale .sent{font:600 clamp(24px,2.6vw + 14px,46px)/1.2 var(--f-h);letter-spacing:-.035em;margin:0}
+.scale .sent{font:600 var(--fs-h2)/1.2 var(--f-h);letter-spacing:-.03em;margin:0}
 .scale .sent b{color:var(--acc);font-weight:600;display:inline-block}
-.scale .ru{margin:8px 0 0;color:var(--mute);font-size:16px}
+.scale .ru{margin:8px 0 0;color:var(--mute);font-size:var(--fs-sm)}
 .meter{position:relative;height:14px;border-radius:999px;background:var(--card-2);margin-top:26px;overflow:hidden}
 .meter i{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:999px;background:var(--coral);transform-origin:left;transition:scale .45s var(--ease);scale:.75 1}
 .scale input[type=range]{width:100%;margin:18px 0 0;accent-color:var(--coral);height:32px;cursor:pointer}
 .marks{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
-.marks button{border:1.5px solid var(--line);background:transparent;border-radius:12px;padding:10px 4px;font:500 clamp(13px,.6vw + 11px,16px)/1.1 var(--f-h);letter-spacing:-.02em;min-height:46px;transition:background-color .15s var(--ease),color .15s var(--ease),border-color .15s var(--ease)}
-.marks button small{display:block;font:400 12px/1.1 var(--f-t);color:var(--mute);margin-top:4px;letter-spacing:0}
+.marks button{border:1.5px solid var(--line);background:transparent;border-radius:12px;padding:10px 4px;font:500 var(--fs-sm)/1.1 var(--f-h);letter-spacing:-.01em;min-height:46px;transition:background-color .15s var(--ease),color .15s var(--ease),border-color .15s var(--ease)}
+.marks button small{display:block;font:400 var(--fs-xs)/1.15 var(--f-t);color:var(--mute);margin-top:4px;letter-spacing:0}
 .marks button:hover{border-color:var(--coral)}
 .marks button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .marks button[aria-pressed="true"] small{color:var(--bg)}
-.scale .cap{margin:16px 0 0;font-size:16.5px;min-height:3em}
+.scale .cap{margin:16px 0 0;font-size:var(--fs-md);min-height:3em}
 .scale .cap b{font-family:var(--f-h);font-weight:500}
-.scale .fine-n{margin:10px 0 0;font-size:14.5px;color:var(--mute)}
+.scale .fine-n{margin:10px 0 0;font-size:var(--fs-sm);color:var(--mute)}
 
 /* flow (detector) */
 .flow{margin-top:30px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 16px}
 .fchip{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px;min-height:46px}
-.fq{font:500 clamp(16px,1vw + 12px,21px)/1.3 var(--f-h);letter-spacing:-.02em;background:var(--lilac);color:var(--navy);padding:10px 14px;border-radius:14px;display:inline-block}
-.fans{font:600 clamp(16px,1vw + 12px,20px)/1.2 var(--f-h);color:var(--acc);opacity:0;translate:-10px 0;transition:opacity .4s,translate .4s var(--ease)}
+.fq{font:500 var(--fs-lead)/1.3 var(--f-h);letter-spacing:-.02em;background:var(--lilac);color:var(--navy);padding:10px 14px;border-radius:14px;display:inline-block}
+.fans{font:600 var(--fs-lead)/1.2 var(--f-h);color:var(--acc);opacity:0;translate:-10px 0;transition:opacity .4s,translate .4s var(--ease)}
 .fans.on{opacity:1;translate:0 0}
 .fn{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px}
-.fqq{border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:500 15px/1.35 var(--f-t);display:flex;gap:10px;align-items:center;opacity:.5;background:var(--card-2);transition:opacity .3s,background-color .3s,color .3s}
+.fqq{border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:500 var(--fs-sm)/1.35 var(--f-t);display:flex;gap:10px;align-items:center;opacity:.5;background:var(--card-2);transition:opacity .3s,background-color .3s,color .3s}
 .fqq .ic{font-size:22px;flex:none}
 .fy{display:flex;align-items:center;gap:6px;opacity:.35;transition:opacity .3s}
-.fy em{font:500 12px/1 var(--f-t);font-style:normal;color:var(--mute)}
-.res{font:600 14px/1.15 var(--f-h);letter-spacing:-.01em;padding:9px 11px;border-radius:12px;border:1.5px solid var(--coral);color:var(--acc);background:transparent;text-align:center;max-width:150px}
+.fy em{font:500 var(--fs-xs)/1 var(--f-t);font-style:normal;color:var(--mute)}
+.res{font:600 var(--fs-sm)/1.15 var(--f-h);letter-spacing:-.01em;padding:9px 11px;border-radius:12px;border:1.5px solid var(--coral);color:var(--acc);background:transparent;text-align:center;max-width:150px}
 .res.h{background:var(--coral);color:var(--navy-3)}
-.fno{display:flex;align-items:center;gap:8px;height:30px;padding-left:24px;font:500 12px/1 var(--f-t);color:var(--mute);opacity:.3;transition:opacity .3s}
+.fno{display:flex;align-items:center;gap:8px;height:30px;padding-left:24px;font:500 var(--fs-xs)/1 var(--f-t);color:var(--mute);opacity:.3;transition:opacity .3s}
 .fno::before{content:"";width:2px;height:100%;background:currentColor;border-radius:2px}
 .fn.chk .fqq{opacity:1}
 .fn.miss .fqq{opacity:.6}
@@ -357,23 +365,23 @@ html:not([data-m="dream"]) .tr.no > .ic{color:#FF8A8D}
 .prac{display:grid;gap:12px;margin-top:30px}
 .pq{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 16px;position:relative;transition:border-color .18s var(--ease)}
 .pq:hover{border-color:var(--edge)}
-.pq .pn{font:500 13px/1 var(--f-h);color:var(--acc)}
-.pq .ps{font:500 clamp(17px,.8vw + 14px,21px)/1.4 var(--f-h);letter-spacing:-.02em;margin:10px 0 14px}
+.pq .pn{font:500 var(--fs-xs)/1 var(--f-h);color:var(--acc)}
+.pq .ps{font:500 var(--fs-lead)/1.4 var(--f-h);letter-spacing:-.02em;margin:10px 0 14px}
 .pq .ps u{text-decoration:none;display:inline-block;min-width:4.4em;border-bottom:2px solid var(--fg);text-align:center;color:var(--acc)}
 .pq .po{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.pq .po button{min-height:46px;padding:0 10px;border:1.5px solid var(--edge);background:transparent;border-radius:12px;font:500 15px/1 var(--f-h);letter-spacing:-.01em;transition:background-color .15s var(--ease),color .15s var(--ease),translate .15s var(--ease),border-color .15s}
+.pq .po button{min-height:46px;padding:0 10px;border:1.5px solid var(--edge);background:transparent;border-radius:12px;font:500 var(--fs-sm)/1 var(--f-h);letter-spacing:-.01em;transition:background-color .15s var(--ease),color .15s var(--ease),translate .15s var(--ease),border-color .15s}
 .pq .po button:hover:not(:disabled){background:var(--fg);color:var(--bg);translate:0 -1px}
 .pq .po button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
 .pq .po button.bad{background:var(--bad);border-color:var(--bad);color:#fff}
 .pq .po button:disabled:not(.ok){opacity:.45;cursor:default}
-.pq .px{margin:12px 0 0;font-size:15.5px;display:none}
+.pq .px{margin:12px 0 0;font-size:var(--fs-sm);display:none}
 .pq.done .px,.pq.wrong .px{display:block}
 .pq .ru{display:block;color:var(--mute);margin-top:3px}
 .pq .pst{position:absolute;right:14px;top:14px;width:26px;height:26px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:16px;scale:0;transition:scale .3s var(--ease-in)}
 .pq.done .pst{scale:1}
 .pbar{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:20px}
-.pcount{font:500 20px/1 var(--f-h)}
-.pfinal{font:500 15px/1.3 var(--f-t);color:var(--acc);opacity:0;transition:opacity .4s}
+.pcount{font:500 var(--fs-lead)/1 var(--f-h)}
+.pfinal{font:500 var(--fs-sm)/1.3 var(--f-t);color:var(--acc);opacity:0;transition:opacity .4s}
 .pfinal.on{opacity:1}
 @media (min-width:900px){.prac{grid-template-columns:1fr 1fr}}
 
@@ -382,22 +390,22 @@ html:not([data-m="dream"]) .tr.no > .ic{color:#FF8A8D}
 .qbar{display:flex;gap:6px}
 .qbar i{flex:1;height:6px;border-radius:6px;background:#2E3F82;transition:background-color .3s}
 .qbar i.ok{background:#6FD39F}.qbar i.bad{background:#FF8A8D}.qbar i.cur{background:var(--lilac)}
-.qn{font:500 13px/1 var(--f-t);color:#AEB7DB;margin-top:18px}
-.qq{font:500 clamp(21px,1.6vw + 15px,32px)/1.3 var(--f-h);margin:10px 0 18px;letter-spacing:-.025em}
+.qn{font:500 var(--fs-xs)/1 var(--f-t);color:#AEB7DB;margin-top:18px}
+.qq{font:500 var(--fs-h3)/1.25 var(--f-h);margin:10px 0 18px;letter-spacing:-.02em}
 .qq u{text-decoration:none;display:inline-block;min-width:2.8em;border-bottom:2px solid var(--coral);text-align:center;color:#FF8A78}
 .qo{display:grid;gap:8px}
 @media (min-width:600px){.qo{grid-template-columns:repeat(3,1fr)}}
-.qo button{border:1.5px solid #3A4C8E;background:transparent;color:var(--cream);min-height:56px;padding:0 16px;border-radius:14px;font:500 18px/1 var(--f-h);transition:translate .15s var(--ease),background-color .15s,border-color .15s}
+.qo button{border:1.5px solid #3A4C8E;background:transparent;color:var(--cream);min-height:56px;padding:0 16px;border-radius:14px;font:500 var(--fs-md)/1 var(--f-h);transition:translate .15s var(--ease),background-color .15s,border-color .15s}
 .qo button:hover:not(:disabled){border-color:var(--lilac);translate:0 -1px}
 .qo button.ok{background:var(--ok);border-color:var(--ok)}
 .qo button.bad{background:var(--bad);border-color:var(--bad)}
-.qx{margin-top:16px;padding:14px 16px;background:rgba(0,0,0,.18);border-radius:14px;font-size:16px;min-height:3.2em;display:flex;gap:10px;align-items:flex-start}
+.qx{margin-top:16px;padding:14px 16px;background:rgba(0,0,0,.18);border-radius:14px;font-size:var(--fs-md);min-height:3.2em;display:flex;gap:10px;align-items:flex-start}
 .qx .ic{font-size:22px;color:var(--lilac);margin-top:2px}
 .qx.bad .ic{color:#FF8A8D}
 .qnext{margin-top:16px}
 .quiz .btn.ghost{color:var(--cream);border-color:rgba(255,248,238,.3)}
 .quiz .btn.ghost:hover{background:var(--cream);color:var(--navy)}
-.qres .score{font:600 clamp(72px,14vw,140px)/.95 var(--f-h);letter-spacing:-.06em;color:var(--lilac);display:flex;align-items:center;gap:14px}
+.qres .score{font:600 var(--fs-display)/1.04 var(--f-h);letter-spacing:-.03em;color:var(--lilac);display:flex;align-items:center;gap:14px}
 .qres .score .ic{font-size:.42em;color:var(--coral)}
 
 /* cheat */
@@ -406,19 +414,19 @@ html:not([data-m="dream"]) .tr.no > .ic{color:#FF8A8D}
 .cr{display:grid;grid-template-columns:32px 1fr;gap:4px 12px;padding:13px 0;border-bottom:1px solid var(--line)}
 .cr:last-child{border-bottom:0}
 .cr .ic{font-size:22px;grid-row:span 2;margin-top:2px;color:var(--acc)}
-.cr b{font:500 15px/1.25 var(--f-h);letter-spacing:-.02em}
-.cr span{font:400 16px/1.45 var(--f-t)}
+.cr b{font:500 var(--fs-sm)/1.25 var(--f-h);letter-spacing:-.02em}
+.cr span{font:400 var(--fs-md)/1.5 var(--f-t)}
 .cr i{font-style:normal;font-weight:700}
 @media (min-width:760px){.cheat .rows{grid-template-columns:1fr 1fr;column-gap:44px}.cheat .cr:nth-last-child(2):nth-child(odd){border-bottom:0}.cheat{padding:30px 34px}}
 
 /* outro */
 .outro .final-box{background:var(--lilac);color:var(--navy);border-radius:26px;padding:32px 22px}
 .outro .final-box .lede{color:#3E4A80}
-.outro .aph{margin:22px 0 0;font:500 clamp(19px,1.4vw + 14px,30px)/1.35 var(--f-h);letter-spacing:-.025em;max-width:30ch}
+.outro .aph{margin:22px 0 0;font:500 var(--fs-h3)/1.3 var(--f-h);letter-spacing:-.02em;max-width:30ch}
 .outro .btn.ghost{color:var(--navy);border-color:rgba(22,37,90,.35)}
 @media (hover:hover) and (pointer:fine){.outro .btn.ghost:hover{background:var(--navy);color:var(--cream);border-color:var(--navy)}}
 
-footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:24px 0 32px;font:400 14px/1.4 var(--f-t);color:var(--mute)}
+footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:24px 0 32px;font:400 var(--fs-xs)/1.4 var(--f-t);color:var(--mute)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
 /* view transition for the a/ä switch */
@@ -507,17 +515,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <section class="mm-hero">
   <div class="wrap">
     <div class="mm-split" id="split">
-      <p class="sr">Слева то, что было на самом деле: musste и durfte, пришлось и разрешили. Справа то, что могло бы быть: müsste и dürfte, надо бы и наверное. Границу можно двигать.</p>
+      <p class="sr">Слева то, что было на самом деле: musste и durfte, пришлось и разрешили. Справа то, что могло бы быть: müsste и dürfte, надо бы и наверное. Границу можно двигать.</p>
       <div class="mm-lay real" aria-hidden="true">
         <span class="mm-tg"><svg class="ic"><use href="#i-cal"/></svg>gestern · Präteritum</span>
         <span class="mm-words"><span class="mm-w"><span class="p">m</span><span class="r"><span class="mm-ul">u</span>sste</span></span><span class="mm-w"><span class="p">d</span><span class="r"><span class="mm-ul">u</span>rfte</span></span></span>
-        <span class="mm-cap">Как было на самом деле<b>пришлось · разрешили</b></span>
+        <span class="mm-cap">Как было на самом деле<b>пришлось · разрешили</b></span>
         <span class="mm-deco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><use href="#i-clock"/></svg></span>
       </div>
       <div class="mm-lay dream" aria-hidden="true">
         <span class="mm-tg">vielleicht · Konjunktiv II<svg class="ic"><use href="#i-cloud"/></svg></span>
         <span class="mm-words"><span class="mm-w on"><span class="p">m</span><span class="r"><span class="mm-ul">u</span>sste</span></span><span class="mm-w on"><span class="p">d</span><span class="r"><span class="mm-ul">u</span>rfte</span></span></span>
-        <span class="mm-cap">Как могло бы быть<b>надо бы · наверное</b></span>
+        <span class="mm-cap">Как могло бы быть<b>надо бы · наверное</b></span>
         <span class="mm-deco c1"><svg viewBox="0 0 120 60"><path d="M28 56a20 20 0 0 1-3-39.8A27 27 0 0 1 77 14a19 19 0 0 1 23 18.5A12 12 0 0 1 98 56z"/></svg></span>
         <span class="mm-deco c2"><svg viewBox="0 0 120 60"><path d="M28 56a20 20 0 0 1-3-39.8A27 27 0 0 1 77 14a19 19 0 0 1 23 18.5A12 12 0 0 1 98 56z"/></svg></span>
       </div>
@@ -526,8 +534,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     </div>
 
     <div class="mm-intro">
-      <h1 class="mm-h1" id="h1">Две точки над u меняют смысл</h1>
-      <p class="lede mm-up">musste и durfte рассказывают, что было. müsste и dürfte мечтают, гадают и вежливо просят. Тяни границу и смотри, где прилетают точки.</p>
+      <h1 class="mm-h1" id="h1">Две точки над <span class="hl-u" lang="de">u</span> меняют смысл</h1>
+      <p class="lede mm-up">musste и durfte рассказывают, что было. müsste и dürfte мечтают, гадают и вежливо просят. Тяни границу и смотри, где прилетают точки.</p>
       <div class="meta mm-up">
         <div><small><svg class="ic"><use href="#i-book"/></svg>Тема</small><b>B1 · Modalverben</b></div>
         <div><small><svg class="ic"><use href="#i-clock"/></svg>Время</small><b class="num-t">8 минут</b></div>
@@ -545,44 +553,44 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <!-- STORY -->
 <section id="story">
   <div class="wrap">
-    <h2 class="h">Как две точки отправили меня <span class="hp">выносить мусор</span></h2>
+    <h2 class="h">Как две точки отправили меня <span class="hp">выносить мусор</span></h2>
     <div class="story-grid">
       <article class="st L">
         <span class="when"><svg class="ic"><use href="#i-key"/></svg>Клагенфурт, общага</span>
-        <p>У меня была общага в Клагенфурте. В общаге был Hausmeister. Hausmeister звали Herr Gruber.</p>
-        <p>Herr Gruber любил три вещи: порядок, тишину и график мусора. График мусора висел на двери. На двери висел я. Ну, моя фамилия.</p>
+        <p>У меня была общага в Клагенфурте. В общаге был Hausmeister. Hausmeister звали Herr Gruber.</p>
+        <p>Herr Gruber любил три вещи: порядок, тишину и график мусора. График мусора висел на двери. На двери висел я. Ну, моя фамилия.</p>
       </article>
       <article class="st R">
         <span class="when"><svg class="ic"><use href="#i-door"/></svg>Пятница, 18:40</span>
-        <p>Стук в дверь. Herr Gruber. Говорит:</p>
-        <div class="q" lang="de"><button class="say" data-say="Sie müssten heute den Müll rausbringen." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div>Sie müssten heute den Müll rausbringen.<small lang="ru">Вам бы сегодня вынести мусор. Вежливо, по-австрийски.</small></div></div>
-        <p>Я слышу musste. Прошлое. Думаю, ну вынес кто-то, молодцы. Говорю, <span class="de" lang="de">ja, danke</span>. Закрываю дверь.</p>
+        <p>Стук в дверь. Herr Gruber. Говорит:</p>
+        <div class="q" lang="de"><button class="say" data-say="Sie müssten heute den Müll rausbringen." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div>Sie müssten heute den Müll rausbringen.<small lang="ru">Вам бы сегодня вынести мусор. Вежливо, по-австрийски.</small></div></div>
+        <p>Я слышу musste. Прошлое. Думаю, ну вынес кто-то, молодцы. Говорю, <span class="de" lang="de">ja, danke</span>. Закрываю дверь.</p>
       </article>
       <article class="st L">
         <span class="when"><svg class="ic"><use href="#i-bin"/></svg>Суббота, 9:15</span>
-        <p>Мусор стоит. Herr Gruber стоит рядом с мусором. Я стою рядом с Herr Gruber. Он спрашивает почему. Я набираю воздуха. Говорю:</p>
-        <div class="q" lang="de"><button class="say" data-say="Ich müsste gestern arbeiten." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div>Ich müsste gestern arbeiten.<small lang="ru">Хотел сказать “вчера мне пришлось работать”. Сказал что-то вроде “мне бы вчера поработать”.</small></div></div>
-        <p>Herr Gruber смотрит на меня как на поэта. Говорит, <span class="de" lang="de">das dürfte ein langer Monat werden</span>. Я слышу durfte. Думаю, мне что-то разрешили.</p>
+        <p>Мусор стоит. Herr Gruber стоит рядом с мусором. Я стою рядом с Herr Gruber. Он спрашивает почему. Я набираю воздуха. Говорю:</p>
+        <div class="q" lang="de"><button class="say" data-say="Ich müsste gestern arbeiten." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div>Ich müsste gestern arbeiten.<small lang="ru">Хотел сказать “вчера мне пришлось работать”. Сказал что-то вроде “мне бы вчера поработать”.</small></div></div>
+        <p>Herr Gruber смотрит на меня как на поэта. Говорит, <span class="de" lang="de">das dürfte ein langer Monat werden</span>. Я слышу durfte. Думаю, мне что-то разрешили.</p>
       </article>
       <article class="st P">
         <span class="when"><svg class="ic"><use href="#i-bag"/></svg>Следующие 30 дней</span>
-        <p>Не разрешили. <span class="de" lang="de">Das dürfte ein langer Monat werden</span> значит “похоже, месяц будет длинный”.</p>
-        <p>Месяц я выносил мусор за весь этаж. Весь этаж меня полюбил. Herr Gruber тоже. Две точки над u стоили мне тридцати мешков.</p>
+        <p>Не разрешили. <span class="de" lang="de">Das dürfte ein langer Monat werden</span> значит “похоже, месяц будет длинный”.</p>
+        <p>Месяц я выносил мусор за весь этаж. Весь этаж меня полюбил. Herr Gruber тоже. Две точки над u стоили мне тридцати мешков.</p>
       </article>
     </div>
-    <p class="after">Потратил месяц на мусор. Расскажу, чтобы вы свой месяц не тратили.</p>
+    <p class="after">Потратил месяц на мусор. Расскажу, чтобы вы свой месяц не тратили.</p>
   </div>
 </section>
 
 <!-- ROUTE -->
 <section class="route" id="route">
   <div class="wrap">
-    <h2 class="h3">Маршрут по гайду</h2>
+    <h2 class="h3">Маршрут по гайду</h2>
     <nav class="index" aria-label="Разделы">
       <a class="stop" href="#core"><b class="num-t">01</b><svg class="ic"><use href="#i-dots"/></svg><span>Суть</span></a>
       <a class="stop" href="#forms"><b class="num-t">02</b><svg class="ic"><use href="#i-grid"/></svg><span>Формы</span></a>
-      <a class="stop" href="#muessen"><b class="num-t">03</b><svg class="ic"><use href="#i-weight"/></svg><span>musste и müsste</span></a>
-      <a class="stop" href="#duerfen"><b class="num-t">04</b><svg class="ic"><use href="#i-unlock"/></svg><span>durfte и dürfte</span></a>
+      <a class="stop" href="#muessen"><b class="num-t">03</b><svg class="ic"><use href="#i-weight"/></svg><span>musste и müsste</span></a>
+      <a class="stop" href="#duerfen"><b class="num-t">04</b><svg class="ic"><use href="#i-unlock"/></svg><span>durfte и dürfte</span></a>
       <a class="stop" href="#skala"><b class="num-t">05</b><svg class="ic"><use href="#i-gauge"/></svg><span>Шкала догадок</span></a>
       <a class="stop" href="#detektor"><b class="num-t">06</b><svg class="ic"><use href="#i-lens"/></svg><span>Детектор</span></a>
       <a class="stop" href="#uebung"><b class="num-t">07</b><svg class="ic"><use href="#i-pen"/></svg><span>Практика</span></a>
@@ -595,8 +603,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <!-- CORE -->
 <section id="core">
   <div class="wrap">
-    <h2 class="h">Без точек было, с точками <span class="hp">могло бы быть</span></h2>
-    <p class="lede">Präteritum рассказывает, что случилось. Konjunktiv II живёт в мире “бы”: мечтает, гадает и вежливо просит.</p>
+    <h2 class="h">Без точек было, с точками <span class="hp">могло бы быть</span></h2>
+    <p class="lede">Präteritum рассказывает, что случилось. Konjunktiv II живёт в мире “бы”: мечтает, гадает и вежливо просит.</p>
 
     <div class="mm-duo">
       <div class="mm-side L">
@@ -626,7 +634,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
       <span class="fx">musste</span><span class="op">+</span><span class="fx dd" aria-hidden="true"><i></i><i></i></span><span class="op">=</span><span class="fx">müsste</span>
     </div>
 
-    <div class="memo"><svg class="ic"><use href="#i-bulb"/></svg><p><b>Запоминалка.</b> Две точки над u похожи на два облачка. Есть облака, значит ты в мечтах. Облаков нет, значит ты в реальности, и там всё уже случилось.</p></div>
+    <div class="memo"><svg class="ic"><use href="#i-bulb"/></svg><p><b>Запоминалка.</b> Две точки над u похожи на два облачка. Есть облака, значит ты в мечтах. Облаков нет, значит ты в реальности, и там всё уже случилось.</p></div>
   </div>
 </section>
 
@@ -634,7 +642,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <section id="forms">
   <div class="wrap">
     <h2 class="h">Хвост один, <span class="hp">спорят точки</span></h2>
-    <p class="lede">Präteritum и Konjunktiv II носят одинаковые окончания: <span class="nw">-te,</span> <span class="nw">-test,</span> <span class="nw">-ten</span>. Разница только в точках. Нажми переключатель, и вся страница перейдёт в режим ä.</p>
+    <p class="lede">Präteritum и Konjunktiv II носят одинаковые окончания: <span class="nw">-te,</span> <span class="nw">-test,</span> <span class="nw">-ten</span>. Разница только в точках. Нажми переключатель, и вся страница перейдёт в режим ä.</p>
     <div class="formsbox">
       <button type="button" class="bigtog" id="tog2" aria-pressed="false"><span class="dd" aria-hidden="true"><i></i><i></i></span><span class="mm-sw g"><span class="a">Включить точки</span><span class="b">Снять точки</span></span></button>
       <div>
@@ -643,7 +651,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
           <tbody lang="de">
             <tr data-a="ich musste, ich durfte" data-b="ich müsste, ich dürfte"><td>ich</td><td class="mm-w mm-g">m<span class="mm-ul">u</span>ss<span class="end">te</span></td><td class="mm-w mm-g">d<span class="mm-ul">u</span>rf<span class="end">te</span></td></tr>
             <tr data-a="du musstest, du durftest" data-b="du müsstest, du dürftest"><td>du</td><td class="mm-w mm-g">m<span class="mm-ul">u</span>ss<span class="end">test</span></td><td class="mm-w mm-g">d<span class="mm-ul">u</span>rf<span class="end">test</span></td></tr>
-            <tr data-a="er musste, er durfte" data-b="er müsste, er dürfte"><td>er / sie / es</td><td class="mm-w mm-g">m<span class="mm-ul">u</span>ss<span class="end">te</span></td><td class="mm-w mm-g">d<span class="mm-ul">u</span>rf<span class="end">te</span></td></tr>
+            <tr data-a="er musste, er durfte" data-b="er müsste, er dürfte"><td>er / sie / es</td><td class="mm-w mm-g">m<span class="mm-ul">u</span>ss<span class="end">te</span></td><td class="mm-w mm-g">d<span class="mm-ul">u</span>rf<span class="end">te</span></td></tr>
             <tr data-a="wir mussten, wir durften" data-b="wir müssten, wir dürften"><td>wir</td><td class="mm-w mm-g">m<span class="mm-ul">u</span>ss<span class="end">ten</span></td><td class="mm-w mm-g">d<span class="mm-ul">u</span>rf<span class="end">ten</span></td></tr>
             <tr data-a="ihr musstet, ihr durftet" data-b="ihr müsstet, ihr dürftet"><td>ihr</td><td class="mm-w mm-g">m<span class="mm-ul">u</span>ss<span class="end">tet</span></td><td class="mm-w mm-g">d<span class="mm-ul">u</span>rf<span class="end">tet</span></td></tr>
             <tr data-a="sie mussten, Sie durften" data-b="sie müssten, Sie dürften"><td>sie / Sie</td><td class="mm-w mm-g">m<span class="mm-ul">u</span>ss<span class="end">ten</span></td><td class="mm-w mm-g">d<span class="mm-ul">u</span>rf<span class="end">ten</span></td></tr>
@@ -652,13 +660,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
       </div>
       <div>
         <div class="listen">
-          <p><svg class="ic"><use href="#i-ear"/></svg> Послушай разницу. Для ü губы трубочкой, язык как для “и”.</p>
+          <p><svg class="ic"><use href="#i-ear"/></svg> Послушай разницу. Для ü губы трубочкой, язык как для “и”.</p>
           <button type="button" class="chip" data-say="musste" lang="de">musste</button>
           <button type="button" class="chip" data-say="müsste" lang="de">müsste</button>
           <button type="button" class="chip" data-say="durfte" lang="de">durfte</button>
           <button type="button" class="chip" data-say="dürfte" lang="de">dürfte</button>
         </div>
-        <h3 class="h3" style="margin-top:30px">Вся семья в режиме ä</h3>
+        <h3 class="h3" style="margin-top:30px">Вся семья в режиме ä</h3>
         <div class="fam">
           <div class="fc"><span class="w mm-w mm-g" lang="de">k<span class="mm-ul">o</span>nnte</span><small class="mm-sw g"><span class="a">мог</span><span class="b">мог бы</span></small></div>
           <div class="fc"><span class="w mm-w mm-g" lang="de">h<span class="mm-ul">a</span>tte</span><small class="mm-sw g"><span class="a">имел</span><span class="b">имел бы</span></small></div>
@@ -669,7 +677,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
           <div class="fc trap"><span class="w" lang="de">sollte</span><small class="mm-sw g"><span class="a">должен был</span><span class="b"><b>точек нет</b>, следовало бы</span></small></div>
           <div class="fc trap"><span class="w" lang="de">wollte</span><small class="mm-sw g"><span class="a">хотел</span><span class="b"><b>точек нет</b>, хотел бы</span></small></div>
         </div>
-        <div class="memo"><svg class="ic"><use href="#i-warn"/></svg><p>Какого хрена sollte и wollte без точек? У модальных правило простое. В müssen, dürfen, können, mögen точки есть с рождения, Konjunktiv II их возвращает. В sollen и wollen точек нет. Возвращать нечего, смысл решает контекст.</p></div>
+        <div class="memo"><svg class="ic"><use href="#i-warn"/></svg><p>Какого хрена sollte и wollte без точек? У модальных правило простое. В müssen, dürfen, können, mögen точки есть с рождения, Konjunktiv II их возвращает. В sollen и wollen точек нет. Возвращать нечего, смысл решает контекст.</p></div>
       </div>
     </div>
   </div>
@@ -681,42 +689,42 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     <h2 class="h">musste или müsste: <span class="hp">пришлось или надо бы</span></h2>
     <div class="mm-duo">
       <div class="mm-side L">
-        <span class="top"><svg class="ic"><use href="#i-weight"/></svg>Präteritum от müssen</span>
+        <span class="top"><svg class="ic"><use href="#i-weight"/></svg>Präteritum от müssen</span>
         <span class="big" lang="de">musste</span>
-        <p class="gist">Было надо. И ты сделал. Иногда со стоном, но сделал.</p>
-        <div class="ex"><button class="say" data-say="Ich musste gestern lange arbeiten." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Ich musste gestern lange arbeiten.</b><span>Вчера мне пришлось долго работать. <span class="joke">(Шеф сказал “ещё пять минут”. Три часа назад.)</span></span></div></div>
-        <div class="ex"><button class="say" data-say="Er musste um fünf Uhr aufstehen." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Er musste um fünf Uhr aufstehen.</b><span>Ему пришлось встать в пять. <span class="joke">(Будильник победил.)</span></span></div></div>
-        <div class="ex"><button class="say" data-say="Wir mussten das ganze Buch lesen." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Wir mussten das ganze Buch lesen.</b><span>Нам пришлось прочитать всю книгу.</span></div></div>
+        <p class="gist">Было надо. И ты сделал. Иногда со стоном, но сделал.</p>
+        <div class="ex"><button class="say" data-say="Ich musste gestern lange arbeiten." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Ich musste gestern lange arbeiten.</b><span>Вчера мне пришлось долго работать. <span class="joke">(Шеф сказал “ещё пять минут”. Три часа назад.)</span></span></div></div>
+        <div class="ex"><button class="say" data-say="Er musste um fünf Uhr aufstehen." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Er musste um fünf Uhr aufstehen.</b><span>Ему пришлось встать в пять. <span class="joke">(Будильник победил.)</span></span></div></div>
+        <div class="ex"><button class="say" data-say="Wir mussten das ganze Buch lesen." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Wir mussten das ganze Buch lesen.</b><span>Нам пришлось прочитать всю книгу.</span></div></div>
       </div>
       <div class="mm-side R">
-        <span class="top"><svg class="ic"><use href="#i-cloud"/></svg>Konjunktiv II от müssen</span>
+        <span class="top"><svg class="ic"><use href="#i-cloud"/></svg>Konjunktiv II от müssen</span>
         <span class="big" lang="de"><span class="mm-w on">m<span class="mm-ul">u</span>sste</span></span>
-        <p class="gist">Три жизни, и все в мире “бы”.</p>
+        <p class="gist">Три жизни, и все в мире “бы”.</p>
         <div class="mean">
           <h4><i>1</i><svg class="ic"><use href="#i-couch"/></svg>Надо бы. По-хорошему</h4>
-          <p>Часто рядом стоит eigentlich. Значит, надо, но ты пока на диване.</p>
-          <div class="ex"><button class="say" data-say="Ich müsste eigentlich Vokabeln lernen." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Ich müsste eigentlich Vokabeln lernen.</b><span>Мне бы, по-хорошему, слова поучить. <span class="joke">(Говорю это четвёртый вечер подряд.)</span></span></div></div>
+          <p>Часто рядом стоит eigentlich. Значит, надо, но ты пока на диване.</p>
+          <div class="ex"><button class="say" data-say="Ich müsste eigentlich Vokabeln lernen." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Ich müsste eigentlich Vokabeln lernen.</b><span>Мне бы, по-хорошему, слова поучить. <span class="joke">(Говорю это четвёртый вечер подряд.)</span></span></div></div>
         </div>
         <div class="mean">
           <h4><i>2</i><svg class="ic"><use href="#i-branch"/></svg>Если бы</h4>
-          <p>Ситуация, которой нет. Пара с wenn и würde.</p>
-          <div class="ex"><button class="say" data-say="Wenn du mir helfen würdest, müsste ich nicht alles allein machen." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Wenn du mir helfen würdest, müsste ich nicht alles allein machen.</b><span>Если бы ты мне помог, мне не пришлось бы всё делать одному.</span></div></div>
+          <p>Ситуация, которой нет. Пара с wenn и würde.</p>
+          <div class="ex"><button class="say" data-say="Wenn du mir helfen würdest, müsste ich nicht alles allein machen." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Wenn du mir helfen würdest, müsste ich nicht alles allein machen.</b><span>Если бы ты мне помог, мне не пришлось бы всё делать одному.</span></div></div>
         </div>
         <div class="mean">
-          <h4><i>3</i><svg class="ic"><use href="#i-gear"/></svg>По логике должно</h4>
-          <p>Ты не видишь, но всё сходится. Догадка с хорошей уверенностью.</p>
-          <div class="ex"><button class="say" data-say="Der Zug müsste gleich kommen." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Der Zug müsste gleich kommen.</b><span>Поезд по идее вот-вот придёт. <span class="joke">(ÖBB с тобой не согласны.)</span></span></div></div>
-          <div class="ex"><button class="say" data-say="Er müsste schon angekommen sein." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Er müsste schon angekommen sein.</b><span>Он, по идее, уже приехал.</span></div></div>
+          <h4><i>3</i><svg class="ic"><use href="#i-gear"/></svg>По логике должно</h4>
+          <p>Ты не видишь, но всё сходится. Догадка с хорошей уверенностью.</p>
+          <div class="ex"><button class="say" data-say="Der Zug müsste gleich kommen." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Der Zug müsste gleich kommen.</b><span>Поезд по идее вот-вот придёт. <span class="joke">(ÖBB с тобой не согласны.)</span></span></div></div>
+          <div class="ex"><button class="say" data-say="Er müsste schon angekommen sein." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Er müsste schon angekommen sein.</b><span>Он, по идее, уже приехал.</span></div></div>
         </div>
       </div>
     </div>
 
     <div class="trap-b">
-      <h3 class="h3"><svg class="ic"><use href="#i-warn"/></svg>Подвох: прошлое с точками не дружит</h3>
+      <h3 class="h3"><svg class="ic"><use href="#i-warn"/></svg>Подвох: прошлое с точками не дружит</h3>
       <div class="rows">
-        <div class="tr no"><svg class="ic"><use href="#i-no"/></svg><div><b class="de" lang="de">Ich müsste gestern arbeiten.</b><span>Моя фраза Herr Gruber. Мусор помнит.</span></div></div>
-        <div class="tr yes"><svg class="ic"><use href="#i-ok"/></svg><div><b class="de" lang="de">Ich musste gestern arbeiten.</b><span>Вчера мне пришлось работать. Работал.</span></div><button class="say" data-say="Ich musste gestern arbeiten." aria-label="Послушать"><svg><use href="#spk"/></svg></button></div>
-        <div class="tr yes"><svg class="ic"><use href="#i-ok"/></svg><div><b class="de" lang="de">Ich hätte gestern arbeiten müssen.</b><span>Мне надо было бы вчера работать. Не работал, совесть ноет.</span></div><button class="say" data-say="Ich hätte gestern arbeiten müssen." aria-label="Послушать"><svg><use href="#spk"/></svg></button></div>
+        <div class="tr no"><svg class="ic"><use href="#i-no"/></svg><div><b class="de" lang="de">Ich müsste gestern arbeiten.</b><span>Моя фраза Herr Gruber. Мусор помнит.</span></div></div>
+        <div class="tr yes"><svg class="ic"><use href="#i-ok"/></svg><div><b class="de" lang="de">Ich musste gestern arbeiten.</b><span>Вчера мне пришлось работать. Работал.</span></div><button class="say" data-say="Ich musste gestern arbeiten." aria-label="Послушать"><svg><use href="#spk"/></svg></button></div>
+        <div class="tr yes"><svg class="ic"><use href="#i-ok"/></svg><div><b class="de" lang="de">Ich hätte gestern arbeiten müssen.</b><span>Мне надо было бы вчера работать. Не работал, совесть ноет.</span></div><button class="say" data-say="Ich hätte gestern arbeiten müssen." aria-label="Послушать"><svg><use href="#spk"/></svg></button></div>
       </div>
       <p class="note">Хочешь “надо было бы” про прошлое? Бери <b lang="de">hätte</b> + инфинитив + <b lang="de">müssen</b>. Это финальная форма, B2 машет тебе рукой.</p>
     </div>
@@ -729,49 +737,49 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     <h2 class="h">durfte или dürfte: <span class="hp">разрешили или наверное</span></h2>
     <div class="mm-duo">
       <div class="mm-side L">
-        <span class="top"><svg class="ic"><use href="#i-unlock"/></svg>Präteritum от dürfen</span>
+        <span class="top"><svg class="ic"><use href="#i-unlock"/></svg>Präteritum от dürfen</span>
         <span class="big" lang="de">durfte</span>
-        <p class="gist">Было можно. А с nicht или nie было нельзя.</p>
-        <div class="ex"><button class="say" data-say="Als Kind durfte ich nie lange aufbleiben." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Als Kind durfte ich nie lange aufbleiben.</b><span>В детстве мне никогда не разрешали долго не ложиться. <span class="joke">(Наверстываю сейчас.)</span></span></div></div>
-        <div class="ex"><button class="say" data-say="Wir durften den Zoo kostenlos besuchen." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Wir durften den Zoo kostenlos besuchen.</b><span>Нам разрешили бесплатно сходить в зоопарк.</span></div></div>
-        <div class="ex"><button class="say" data-say="Im Wohnheim durften wir keine Partys machen." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Im Wohnheim durften wir keine Partys machen.</b><span>В общаге нам нельзя было устраивать вечеринки. <span class="joke">(Привет, Herr Gruber.)</span></span></div></div>
+        <p class="gist">Было можно. А с nicht или nie было нельзя.</p>
+        <div class="ex"><button class="say" data-say="Als Kind durfte ich nie lange aufbleiben." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Als Kind durfte ich nie lange aufbleiben.</b><span>В детстве мне никогда не разрешали долго не ложиться. <span class="joke">(Наверстываю сейчас.)</span></span></div></div>
+        <div class="ex"><button class="say" data-say="Wir durften den Zoo kostenlos besuchen." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Wir durften den Zoo kostenlos besuchen.</b><span>Нам разрешили бесплатно сходить в зоопарк.</span></div></div>
+        <div class="ex"><button class="say" data-say="Im Wohnheim durften wir keine Partys machen." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Im Wohnheim durften wir keine Partys machen.</b><span>В общаге нам нельзя было устраивать вечеринки. <span class="joke">(Привет, Herr Gruber.)</span></span></div></div>
       </div>
       <div class="mm-side R">
-        <span class="top"><svg class="ic"><use href="#i-cloud"/></svg>Konjunktiv II от dürfen</span>
+        <span class="top"><svg class="ic"><use href="#i-cloud"/></svg>Konjunktiv II от dürfen</span>
         <span class="big" lang="de"><span class="mm-w on">d<span class="mm-ul">u</span>rfte</span></span>
-        <p class="gist">Вежливость и догадки. Про разрешение тут почти забыли.</p>
+        <p class="gist">Вежливость и догадки. Про разрешение тут почти забыли.</p>
         <div class="mean">
           <h4><i>1</i><svg class="ic"><use href="#i-bell"/></svg>Вежливая просьба</h4>
-          <p>Dürfte ich ...? Это +50 к вежливости по сравнению с darf ich.</p>
-          <div class="ex"><button class="say" data-say="Dürfte ich kurz Ihr Telefon benutzen?" aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Dürfte ich kurz Ihr Telefon benutzen?</b><span>Можно мне на минутку ваш телефон? <span class="joke">(Даже Herr Gruber растает.)</span></span></div></div>
+          <p>Dürfte ich ...? Это +50 к вежливости по сравнению с darf ich.</p>
+          <div class="ex"><button class="say" data-say="Dürfte ich kurz Ihr Telefon benutzen?" aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Dürfte ich kurz Ihr Telefon benutzen?</b><span>Можно мне на минутку ваш телефон? <span class="joke">(Даже Herr Gruber растает.)</span></span></div></div>
         </div>
         <div class="mean">
           <h4><i>2</i><svg class="ic"><use href="#i-guess"/></svg>Вероятно</h4>
-          <p>Догадка. Ставишь на это, но руку на отсечение не даёшь.</p>
-          <div class="ex"><button class="say" data-say="Er dürfte schon zu Hause sein." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Er dürfte schon zu Hause sein.</b><span>Он, вероятно, уже дома.</span></div></div>
-          <div class="ex"><button class="say" data-say="Das dürfte teuer werden." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Das dürfte teuer werden.</b><span>Это, скорее всего, выйдет дорого. <span class="joke">(Вена, ресторан, первая линия.)</span></span></div></div>
+          <p>Догадка. Ставишь на это, но руку на отсечение не даёшь.</p>
+          <div class="ex"><button class="say" data-say="Er dürfte schon zu Hause sein." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Er dürfte schon zu Hause sein.</b><span>Он, вероятно, уже дома.</span></div></div>
+          <div class="ex"><button class="say" data-say="Das dürfte teuer werden." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Das dürfte teuer werden.</b><span>Это, скорее всего, выйдет дорого. <span class="joke">(Вена, ресторан, первая линия.)</span></span></div></div>
         </div>
         <div class="mean">
-          <h4><i>3</i><svg class="ic"><use href="#i-hourglass"/></svg>Догадка о прошлом</h4>
+          <h4><i>3</i><svg class="ic"><use href="#i-hourglass"/></svg>Догадка о прошлом</h4>
           <p>dürfte + Partizip II + haben или sein.</p>
-          <div class="ex"><button class="say" data-say="Ich dürfte meinen Schlüssel im Büro vergessen haben." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Ich dürfte meinen Schlüssel im Büro vergessen haben.</b><span>Я, похоже, забыл ключ в офисе.</span></div></div>
+          <div class="ex"><button class="say" data-say="Ich dürfte meinen Schlüssel im Büro vergessen haben." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Ich dürfte meinen Schlüssel im Büro vergessen haben.</b><span>Я, похоже, забыл ключ в офисе.</span></div></div>
         </div>
         <div class="mean">
           <h4><i>4</i><svg class="ic"><use href="#i-branch"/></svg>Если бы</h4>
           <p>Разрешение, которого нет.</p>
-          <div class="ex"><button class="say" data-say="Wenn ich einen Führerschein hätte, dürfte ich Auto fahren." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Wenn ich einen Führerschein hätte, dürfte ich Auto fahren.</b><span>Если бы у меня были права, мне можно было бы водить.</span></div></div>
+          <div class="ex"><button class="say" data-say="Wenn ich einen Führerschein hätte, dürfte ich Auto fahren." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Wenn ich einen Führerschein hätte, dürfte ich Auto fahren.</b><span>Если бы у меня были права, мне можно было бы водить.</span></div></div>
         </div>
       </div>
     </div>
 
     <div class="trap-b">
-      <h3 class="h3"><svg class="ic"><use href="#i-warn"/></svg>Подвох: “вчера” и dürfte</h3>
+      <h3 class="h3"><svg class="ic"><use href="#i-warn"/></svg>Подвох: “вчера” и dürfte</h3>
       <div class="rows">
-        <div class="tr no"><svg class="ic"><use href="#i-no"/></svg><div><b class="de" lang="de">Ich dürfte gestern ins Kino gehen.</b><span>Хотел сказать “мне разрешили”. Получилась каша.</span></div></div>
-        <div class="tr yes"><svg class="ic"><use href="#i-ok"/></svg><div><b class="de" lang="de">Ich durfte gestern ins Kino gehen.</b><span>Вчера мне разрешили пойти в кино.</span></div><button class="say" data-say="Ich durfte gestern ins Kino gehen." aria-label="Послушать"><svg><use href="#spk"/></svg></button></div>
-        <div class="tr yes"><svg class="ic"><use href="#i-ok"/></svg><div><b class="de" lang="de">Er dürfte gestern im Kino gewesen sein.</b><span>Он, вероятно, вчера был в кино. Догадка о прошлом, тут gestern можно.</span></div><button class="say" data-say="Er dürfte gestern im Kino gewesen sein." aria-label="Послушать"><svg><use href="#spk"/></svg></button></div>
+        <div class="tr no"><svg class="ic"><use href="#i-no"/></svg><div><b class="de" lang="de">Ich dürfte gestern ins Kino gehen.</b><span>Хотел сказать “мне разрешили”. Получилась каша.</span></div></div>
+        <div class="tr yes"><svg class="ic"><use href="#i-ok"/></svg><div><b class="de" lang="de">Ich durfte gestern ins Kino gehen.</b><span>Вчера мне разрешили пойти в кино.</span></div><button class="say" data-say="Ich durfte gestern ins Kino gehen." aria-label="Послушать"><svg><use href="#spk"/></svg></button></div>
+        <div class="tr yes"><svg class="ic"><use href="#i-ok"/></svg><div><b class="de" lang="de">Er dürfte gestern im Kino gewesen sein.</b><span>Он, вероятно, вчера был в кино. Догадка о прошлом, тут gestern можно.</span></div><button class="say" data-say="Er dürfte gestern im Kino gewesen sein." aria-label="Послушать"><svg><use href="#spk"/></svg></button></div>
       </div>
-      <p class="note">dürfte в догадке к разрешению отношения не имеет. <b lang="de">Das dürfte reichen</b> значит “этого, скорее всего, хватит”. Никто ничего не разрешал.</p>
+      <p class="note">dürfte в догадке к разрешению отношения не имеет. <b lang="de">Das dürfte reichen</b> значит “этого, скорее всего, хватит”. Никто ничего не разрешал.</p>
     </div>
   </div>
 </section>
@@ -779,21 +787,21 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <!-- SCALE -->
 <section id="skala">
   <div class="wrap">
-    <h2 class="h">Насколько ты уверен? <span class="hp">Шкала догадок</span></h2>
-    <p class="lede">Ищем Herr Gruber. Двигай ползунок, и глагол подстроится под твою уверенность.</p>
+    <h2 class="h">Насколько ты уверен? <span class="hp">Шкала догадок</span></h2>
+    <p class="lede">Ищем Herr Gruber. Двигай ползунок, и глагол подстроится под твою уверенность.</p>
     <div class="scale" id="scale">
-      <p class="sent" lang="de">Herr Gruber <b id="skW">dürfte</b> im Keller sein.</p>
-      <p class="ru" id="skRu">Herr Gruber, вероятно, в подвале.</p>
+      <p class="sent" lang="de">Herr Gruber <b id="skW">dürfte</b> im Keller sein.</p>
+      <p class="ru" id="skRu">Herr Gruber, вероятно, в подвале.</p>
       <div class="meter" aria-hidden="true"><i id="skM"></i></div>
       <input type="range" id="skR" min="0" max="3" step="1" value="1" aria-label="Уверенность" aria-valuetext="dürfte, вероятно">
       <div class="marks" id="skMarks">
         <button type="button" data-k="0" aria-pressed="false" lang="de">könnte<small lang="ru">возможно</small></button>
         <button type="button" data-k="1" aria-pressed="true" lang="de">dürfte<small lang="ru">вероятно</small></button>
-        <button type="button" data-k="2" aria-pressed="false" lang="de">müsste<small lang="ru">по логике</small></button>
+        <button type="button" data-k="2" aria-pressed="false" lang="de">müsste<small lang="ru">по логике</small></button>
         <button type="button" data-k="3" aria-pressed="false" lang="de">muss<small lang="ru">точно</small></button>
       </div>
       <p class="cap" id="skCap"></p>
-      <p class="fine-n">Проценты примерные. Носители их не считают, они чувствуют. Порядок на шкале железный.</p>
+      <p class="fine-n">Проценты примерные. Носители их не считают, они чувствуют. Порядок на шкале железный.</p>
     </div>
   </div>
 </section>
@@ -802,18 +810,18 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <section id="detektor">
   <div class="wrap">
     <h2 class="h">Детектор точек</h2>
-    <p class="lede">Фраза идёт по четырём вопросам. Первое “да” решает, нужны ли точки.</p>
+    <p class="lede">Фраза идёт по четырём вопросам. Первое “да” решает, нужны ли точки.</p>
     <div class="flow" id="flowD" data-flow='[{"t":"Gestern ___ ich bis 22 Uhr arbeiten.","hit":0,"a":"musste"},{"t":"Als Kind ___ ich nie allein reisen.","hit":0,"a":"durfte"},{"t":"Wenn ich mehr Geld hätte, ___ ich nicht so viel arbeiten.","hit":1,"a":"müsste"},{"t":"Es ist 8:14. Der Bus ___ gleich kommen.","hit":2,"a":"müsste"},{"t":"Das ___ ungefähr 20 Euro kosten.","hit":2,"a":"dürfte"},{"t":"___ ich kurz Ihr Telefon benutzen?","hit":3,"a":"Dürfte"},{"t":"Heute ___ ich bis 22 Uhr arbeiten.","hit":4,"a":"muss"}]'>
-      <div class="fchip"><span class="fq" lang="de">Gestern ___ ich bis 22 Uhr arbeiten.</span><span class="fans" lang="de"></span></div>
+      <div class="fchip"><span class="fq" lang="de">Gestern ___ ich bis 22 Uhr arbeiten.</span><span class="fans" lang="de"></span></div>
       <div class="fn"><div class="fqq"><svg class="ic"><use href="#i-cal"/></svg>Реальное прошлое? gestern, früher, als Kind</div><div class="fy"><em>да</em><span class="res h" lang="de">musste · durfte</span></div></div>
       <div class="fno">нет</div>
       <div class="fn"><div class="fqq"><svg class="ic"><use href="#i-branch"/></svg>Если бы? wenn, würde, hätte</div><div class="fy"><em>да</em><span class="res" lang="de">müsste · dürfte</span></div></div>
       <div class="fno">нет</div>
-      <div class="fn"><div class="fqq"><svg class="ic"><use href="#i-guess"/></svg>Догадка? по логике, вероятно, примерно</div><div class="fy"><em>да</em><span class="res" lang="de">müsste · dürfte</span></div></div>
+      <div class="fn"><div class="fqq"><svg class="ic"><use href="#i-guess"/></svg>Догадка? по логике, вероятно, примерно</div><div class="fy"><em>да</em><span class="res" lang="de">müsste · dürfte</span></div></div>
       <div class="fno">нет</div>
-      <div class="fn"><div class="fqq"><svg class="ic"><use href="#i-bell"/></svg>Вежливая просьба? ... ich bitte ...?</div><div class="fy"><em>да</em><span class="res" lang="de">Dürfte ich</span></div></div>
+      <div class="fn"><div class="fqq"><svg class="ic"><use href="#i-bell"/></svg>Вежливая просьба? ... ich bitte ...?</div><div class="fy"><em>да</em><span class="res" lang="de">Dürfte ich</span></div></div>
       <div class="fno">нет</div>
-      <div class="fn else"><span class="res h">Сейчас и по-настоящему: muss · darf</span></div>
+      <div class="fn else"><span class="res h">Сейчас и по-настоящему: muss · darf</span></div>
     </div>
   </div>
 </section>
@@ -822,7 +830,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <section id="uebung">
   <div class="wrap">
     <h2 class="h">Практика: <span class="hp">десять фраз</span></h2>
-    <p class="lede">Выбери форму. Ошибся, жми ещё раз. Herr Gruber не смотрит.</p>
+    <p class="lede">Выбери форму. Ошибся, жми ещё раз. Herr Gruber не смотрит.</p>
     <div class="prac" id="prac"></div>
     <div class="pbar"><span class="pcount num-t" id="pcount">0 / 10</span><span class="pfinal" id="pfinal">Все десять. Мусор выносит кто-то другой.</span></div>
   </div>
@@ -831,7 +839,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <!-- QUIZ -->
 <section id="quiz">
   <div class="wrap">
-    <h2 class="h">Проверь себя на шести вопросах</h2>
+    <h2 class="h">Проверь себя на шести вопросах</h2>
     <div class="quiz" id="qz" aria-live="polite"></div>
   </div>
 </section>
@@ -839,19 +847,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <!-- CHEAT -->
 <section id="cheat">
   <div class="wrap">
-    <h2 class="h">Шпаргалка на один экран</h2>
-    <p class="lede">Весь гайд в одном блоке. Сделай скрин.</p>
+    <h2 class="h">Шпаргалка на один экран</h2>
+    <p class="lede">Весь гайд в одном блоке. Сделай скрин.</p>
     <div class="cheat">
       <div class="rows">
         <div class="cr"><svg class="ic"><use href="#i-weight"/></svg><b lang="de">musste</b><span>Präteritum. Пришлось. gestern, als Kind, früher</span></div>
-        <div class="cr"><svg class="ic"><use href="#i-couch"/></svg><b lang="de">müsste</b><span>Konjunktiv II. Надо бы (eigentlich), если бы, по логике должно</span></div>
-        <div class="cr"><svg class="ic"><use href="#i-unlock"/></svg><b lang="de">durfte</b><span>Präteritum. Разрешили. С nicht или nie = запрещали</span></div>
-        <div class="cr"><svg class="ic"><use href="#i-bell"/></svg><b lang="de">dürfte</b><span>Konjunktiv II. Dürfte ich ...? Вероятно, скорее всего</span></div>
+        <div class="cr"><svg class="ic"><use href="#i-couch"/></svg><b lang="de">müsste</b><span>Konjunktiv II. Надо бы (eigentlich), если бы, по логике должно</span></div>
+        <div class="cr"><svg class="ic"><use href="#i-unlock"/></svg><b lang="de">durfte</b><span>Präteritum. Разрешили. С nicht или nie = запрещали</span></div>
+        <div class="cr"><svg class="ic"><use href="#i-bell"/></svg><b lang="de">dürfte</b><span>Konjunktiv II. Dürfte ich ...? Вероятно, скорее всего</span></div>
         <div class="cr"><svg class="ic"><use href="#i-grid"/></svg><b>Окончания</b><span lang="de"><span class="nw">-te,</span> <span class="nw">-test,</span> <span class="nw">-te,</span> <span class="nw">-ten,</span> <span class="nw">-tet,</span> <span class="nw">-ten.</span> <i lang="ru">Одинаковые</i></span></div>
         <div class="cr"><svg class="ic"><use href="#i-warn"/></svg><b>Надо было бы</b><span lang="de">hätte + Infinitiv + müssen</span></div>
-        <div class="cr"><svg class="ic"><use href="#i-hourglass"/></svg><b>Догадка о прошлом</b><span lang="de">dürfte + Partizip II + haben / sein</span></div>
+        <div class="cr"><svg class="ic"><use href="#i-hourglass"/></svg><b>Догадка о прошлом</b><span lang="de">dürfte + Partizip II + haben / sein</span></div>
         <div class="cr"><svg class="ic"><use href="#i-gauge"/></svg><b>Шкала</b><span lang="de">könnte → dürfte → müsste → muss</span></div>
-        <div class="cr"><svg class="ic"><use href="#i-dots"/></svg><b>Без точек</b><span lang="de">sollte, wollte. <span lang="ru">Решает контекст</span></span></div>
+        <div class="cr"><svg class="ic"><use href="#i-dots"/></svg><b>Без точек</b><span lang="de">sollte, wollte. <span lang="ru">Решает контекст</span></span></div>
         <div class="cr"><svg class="ic"><use href="#i-bulb"/></svg><b>Лозунг</b><span>Нет точек → было. Точки → мечта, догадка, вежливость</span></div>
       </div>
     </div>
@@ -862,10 +870,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <section class="outro">
   <div class="wrap">
     <div class="final-box">
-      <h2 class="h">Две точки, тридцать мешков и один урок</h2>
-      <p class="lede">Вернись через три дня и пройди практику ещё раз. Повтор держит дольше новой темы.</p>
-      <p class="aph">Без точек ты рассказываешь, как было. С точками мечтаешь, гадаешь и просишь вежливо. Herr Gruber до сих пор говорит müssten. Я теперь выношу мусор сразу.</p>
-      <div class="cta-row"><a class="btn big" href="#uebung"><svg class="ic"><use href="#i-redo"/></svg>К практике</a><a class="btn ghost" href="#route"><svg class="ic"><use href="#i-list"/></svg>Маршрут</a></div>
+      <h2 class="h">Две точки, тридцать мешков и один урок</h2>
+      <p class="lede">Вернись через три дня и пройди практику ещё раз. Повтор держит дольше новой темы.</p>
+      <p class="aph">Без точек ты рассказываешь, как было. С точками мечтаешь, гадаешь и просишь вежливо. Herr Gruber до сих пор говорит müssten. Я теперь выношу мусор сразу.</p>
+      <div class="cta-row"><a class="btn big" href="#uebung"><svg class="ic"><use href="#i-redo"/></svg>К практике</a><a class="btn ghost" href="#route"><svg class="ic"><use href="#i-list"/></svg>Маршрут</a></div>
     </div>
   </div>
 </section>
@@ -873,7 +881,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
 </main>
 
-<footer><div class="wrap"><span>Stellas · немецкий без воды</span><span lang="de">musste · müsste · durfte · dürfte · B1 · 2026</span></div></footer>
+<footer><div class="wrap"><span>Stellas · немецкий без воды</span><span lang="de">musste · müsste · durfte · dürfte · B1 · 2026</span></div></footer>
 
 
 <script>

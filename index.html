@@ -128,6 +128,7 @@ html[data-m="dream"] .tog .kn{translate:100% 0;background:var(--navy)}
 html[data-m="dream"] .tog .ta{color:var(--fg)}
 html[data-m="dream"] .tog .tb{color:var(--cream)}
 .tog .tb .mm-ul{--dt:-.05em}
+.tog .tb .mm-ul::before,.tog .tb .mm-ul::after{opacity:1;translate:0 0;scale:1}
 .tbar-r{display:flex;align-items:center;gap:8px}
 
 /* ===== HERO split ===== */
@@ -503,7 +504,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   <div class="wrap">
     <a class="brand" href="#top"><img src="media/logo.webp" alt="" width="28" height="28"><b>stellas</b></a>
     <div class="tbar-r">
-      <button type="button" class="tog" id="tog" role="switch" aria-checked="false" aria-label="Режим точек: Konjunktiv II"><span class="kn" aria-hidden="true"></span><span class="ta" aria-hidden="true">a</span><span class="tb mm-w mm-g" aria-hidden="true"><span class="mm-ul">a</span></span></button>
+      <button type="button" class="tog" id="tog" role="switch" aria-checked="false" aria-label="Режим точек: Konjunktiv II"><span class="kn" aria-hidden="true"></span><span class="ta" aria-hidden="true">a</span><span class="tb" aria-hidden="true"><span class="mm-ul">a</span></span></button>
             <a class="tag" href="#quiz"><svg class="ic"><use href="#i-medal"/></svg>Тест</a>
     </div>
   </div>
